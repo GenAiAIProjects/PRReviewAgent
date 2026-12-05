@@ -1,0 +1,59 @@
+﻿{
+  "pr": {
+    "owner": "Musu1",
+    "repo": "pr-review-testbed",
+    "number": 3,
+    "title": "Add report export and cached summaries",
+    "body": "Admins can upload/download named reports. Also adds loading the cached summary the browser sends back in a cookie, to avoid recomputing it.",
+    "author": "Musu1",
+    "head_sha": "211544f116435c59be9c124c0ef25154d87708f1",
+    "base_ref": "main",
+    "draft": false
+  },
+  "findings": [
+    {
+      "file": "bookstore/reports.py",
+      "line_start": 10,
+      "line_end": 12,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "title": "Arbitrary file overwrite via path traversal in save_report",
+      "explanation": "`os.path.join(REPORT_DIR, name)` does not prevent directory traversal when `name` contains relative path sequences (e.g., `../../etc/cron.d/job`) or an absolute path. An attacker can write arbitrary files anywhere the application process has permissions.",
+      "suggested_fix": "Sanitize `name` with `os.path.basename(name)` or resolve the full path and verify that it remains within `REPORT_DIR` (e.g., using `pathlib.Path(REPORT_DIR, name).resolve().is_relative_to(Path(REPORT_DIR).resolve())`). Also use a `with open(...)` context manager to avoid leaking file descriptors."
+    },
+    {
+      "file": "bookstore/reports.py",
+      "line_start": 20,
+      "line_end": 22,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "title": "Insecure deserialization of untrusted cookie data using pickle",
+      "explanation": "`load_cached_summary` passes `blob` directly to `pickle.loads(blob)`. Because `blob` is sourced from a client-controlled cookie, an attacker can provide a crafted serialized payload to execute arbitrary code on the host.",
+      "suggested_fix": "Use a safe serialization format such as JSON (`json.loads`), or cryptographically sign and verify the cookie payload (e.g., using `itsdangerous` or HMAC) before deserializing."
+    },
+    {
+      "file": "bookstore/reports.py",
+      "line_start": 16,
+      "line_end": 17,
+      "category": "security",
+      "severity": "high",
+      "confidence": 1.0,
+      "title": "Arbitrary file read via path traversal in read_report",
+      "explanation": "`read_report` concatenates `REPORT_DIR` with `name` without sanitization. An input like `../../../../etc/passwd` allows reading arbitrary files outside `REPORT_DIR`.",
+      "suggested_fix": "Validate that the resolved path is located within `REPORT_DIR` (e.g., using `os.path.basename` or `Path.resolve().is_relative_to(...)`) before opening, and ensure the file is closed properly using a context manager."
+    }
+  ],
+  "dropped": [],
+  "files_reviewed": [
+    "bookstore/reports.py"
+  ],
+  "files_skipped": [],
+  "usage": {
+    "prompt_tokens": 1358,
+    "completion_tokens": 1880,
+    "reasoning_tokens": 1326,
+    "calls": 1
+  }
+}

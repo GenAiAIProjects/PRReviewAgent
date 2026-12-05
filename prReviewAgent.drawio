@@ -1,0 +1,120 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="jaIybHK0uRcByKzoQBRd">
+    <mxGraphModel dx="843" dy="417" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-3" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UB-iw1TMWWoSqYiZ_ULQ-2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Github app" vertex="1">
+          <mxGeometry height="80" width="120" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-8" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UB-iw1TMWWoSqYiZ_ULQ-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Ingress/Intake" vertex="1">
+          <mxGeometry height="30" width="142.5" x="288.75" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="webhook: pull_request {opened,synchronize,reopened, ready_for_review}" vertex="1">
+          <mxGeometry height="30" width="390" x="320" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1. Verify HMAC&lt;br&gt;2. Filter events&lt;br&gt;3. dedupe&lt;br&gt;4. Enqueue&lt;br&gt;5. Return 202" vertex="1">
+          <mxGeometry height="30" width="100" x="180" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-10" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UB-iw1TMWWoSqYiZ_ULQ-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Job Queue" vertex="1">
+          <mxGeometry height="60" width="120" x="300" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-12" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UB-iw1TMWWoSqYiZ_ULQ-11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Orchestrator" vertex="1">
+          <mxGeometry height="60" width="120" x="300" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-20" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="360" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Context Builder" vertex="1">
+          <mxGeometry height="60" width="120" x="300" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;&amp;nbsp;(durable workflow: LangGraph+checkpointer / Temporal)&lt;/div&gt;&lt;div&gt;&amp;nbsp; - one Run per head_sha;&amp;nbsp;&lt;/div&gt;&lt;div&gt;- a newer push cancels/supersedes the old one&lt;/div&gt;&lt;div&gt;&amp;nbsp;- per-run token budget, timeouts, retries&amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="290" x="420" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;fetch diff + full files via GitHub API&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp;- drop lockfiles/generated, chunk by file/hunk,&amp;nbsp;&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp; &amp;nbsp; - load repo rules (.reviewbot.yml), size budget&amp;nbsp;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="230" x="58.75" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Security review of PR&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="100" y="603" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Quality" vertex="1">
+          <mxGeometry height="60" width="120" x="260" y="603" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Tests" vertex="1">
+          <mxGeometry height="60" width="120" x="414" y="603" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Docs" vertex="1">
+          <mxGeometry height="60" width="120" x="590" y="603" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Fan out" vertex="1">
+          <mxGeometry height="30" width="60" x="360" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-22" parent="1" style="verticalLabelPosition=bottom;shadow=0;dashed=0;align=center;html=1;verticalAlign=top;strokeWidth=1;shape=mxgraph.mockup.markup.curlyBrace;whiteSpace=wrap;strokeColor=#999999;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="20" width="691.25" x="14.380000000000003" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-28" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UB-iw1TMWWoSqYiZ_ULQ-27" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Aggregator" vertex="1">
+          <mxGeometry height="60" width="120" x="320" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-25" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UB-iw1TMWWoSqYiZ_ULQ-23" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-24" parent="1" style="verticalLabelPosition=bottom;shadow=0;dashed=0;align=center;html=1;verticalAlign=top;strokeWidth=1;shape=mxgraph.mockup.markup.curlyBrace;whiteSpace=wrap;strokeColor=#999999;labelPerimeter=1;rotation=-180;" value="" vertex="1">
+          <mxGeometry height="20" width="680" x="39.99999999999999" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-26" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Fan in" vertex="1">
+          <mxGeometry height="30" width="60" x="410" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-30" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UB-iw1TMWWoSqYiZ_ULQ-29" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-27" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Verifier" vertex="1">
+          <mxGeometry height="60" width="120" x="320" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-34" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UB-iw1TMWWoSqYiZ_ULQ-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-37" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.586;entryY=0.067;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UB-iw1TMWWoSqYiZ_ULQ-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Router" vertex="1">
+          <mxGeometry height="60" width="120" x="320" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-31" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;&amp;nbsp;confidence ≥ T → Publisher&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp;confidence &amp;lt;&amp;nbsp; T → Human Review Queue&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="280" x="420" y="975" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Publisher" vertex="1">
+          <mxGeometry height="60" width="120" x="230" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="One github review per head_sha" vertex="1">
+          <mxGeometry height="30" width="80" x="220" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-36" edge="1" parent="1" source="UB-iw1TMWWoSqYiZ_ULQ-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UB-iw1TMWWoSqYiZ_ULQ-32" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Human review" vertex="1">
+          <mxGeometry height="60" width="120" x="430" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="UB-iw1TMWWoSqYiZ_ULQ-38" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="approve" vertex="1">
+          <mxGeometry height="30" width="60" x="360" y="1070" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

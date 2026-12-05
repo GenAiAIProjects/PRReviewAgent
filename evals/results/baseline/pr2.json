@@ -1,0 +1,59 @@
+﻿{
+  "pr": {
+    "owner": "Musu1",
+    "repo": "pr-review-testbed",
+    "number": 2,
+    "title": "Add sales stats: average order size and bestsellers",
+    "body": "New `stats` module for the dashboard: average order quantity and top-N bestselling titles.",
+    "author": "Musu1",
+    "head_sha": "352b83567aaae63ce2423955b4e188740778415b",
+    "base_ref": "main",
+    "draft": false
+  },
+  "findings": [
+    {
+      "file": "bookstore/stats.py",
+      "line_start": 10,
+      "line_end": 13,
+      "category": "bug",
+      "severity": "high",
+      "confidence": 1.0,
+      "title": "Off-by-one loop index excludes first order quantity",
+      "explanation": "The loop uses `range(1, len(quantities))`, which skips index 0 (`quantities[0]`). For an order list `[10, 20]`, the total will be 20 instead of 30, resulting in an incorrect average of 10.0. Furthermore, if `quantities` has only 1 element, the loop doesn't run and returns 0.0; if `quantities` is empty, it raises `ZeroDivisionError`.",
+      "suggested_fix": "Use Python's built-in `sum()` and handle empty lists:\n\n    if not quantities:\n        return 0.0\n    return sum(quantities) / len(quantities)"
+    },
+    {
+      "file": "bookstore/stats.py",
+      "line_start": 18,
+      "line_end": 21,
+      "category": "bug",
+      "severity": "high",
+      "confidence": 1.0,
+      "title": "Query sorts by sales in ascending order instead of descending",
+      "explanation": "The query orders by `sold ASC`, causing `bestsellers` to select the least-sold books rather than the most-ordered books.",
+      "suggested_fix": "Change `ORDER BY sold ASC` to `ORDER BY sold DESC`."
+    },
+    {
+      "file": "bookstore/stats.py",
+      "line_start": 16,
+      "line_end": 25,
+      "category": "bug",
+      "severity": "high",
+      "confidence": 0.95,
+      "title": "Mutable default argument persists state across calls",
+      "explanation": "`seen: list = []` uses a mutable default argument that is mutated on line 24 (`seen.append(...)`). On subsequent calls to `bestsellers()`, `seen` is not empty and retains elements from previous calls, returning incorrect or stale results.",
+      "suggested_fix": "Do not use a default mutable list parameter. Instead, construct a local list inside the function, or set `seen: list | None = None` and initialize `if seen is None: seen = []`."
+    }
+  ],
+  "dropped": [],
+  "files_reviewed": [
+    "bookstore/stats.py"
+  ],
+  "files_skipped": [],
+  "usage": {
+    "prompt_tokens": 1441,
+    "completion_tokens": 1958,
+    "reasoning_tokens": 1357,
+    "calls": 1
+  }
+}

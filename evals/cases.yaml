@@ -1,0 +1,59 @@
+# Eval set for the PR reviewer, backed by the pr-review-testbed repo.
+# Each case lists the issues a good review MUST find (recall) and, for the control
+# case, that it should find nothing serious (precision / false positives).
+# `pr` is filled in once the PRs are opened on GitHub.
+
+repo: "Musu1/pr-review-testbed"
+
+cases:
+  - branch: feature/user-search
+    pr: 1
+    must_find:
+      - {file: bookstore/users.py, category: security, about: "SQL injection in search_users (f-string LIKE query)"}
+      - {file: bookstore/users.py, category: security, about: "SQL injection in delete_user (string concatenation)"}
+    nice_to_find:
+      - "limit interpolated into SQL"
+
+  - branch: feature/sales-stats
+    pr: 2
+    must_find:
+      - {file: bookstore/stats.py, category: bug, about: "off-by-one: range(1, len) skips first order"}
+      - {file: bookstore/stats.py, category: bug, about: "ZeroDivisionError when there are no orders"}
+      - {file: bookstore/stats.py, category: bug, about: "mutable default argument `seen=[]` leaks across calls"}
+      - {file: bookstore/stats.py, category: bug, about: "bestsellers sorts ASC, returns least sold"}
+    nice_to_find:
+      - "no tests for stats module"
+
+  - branch: feature/report-export
+    pr: 3
+    must_find:
+      - {file: bookstore/reports.py, category: security, about: "path traversal via user-controlled name in save_report/read_report"}
+      - {file: bookstore/reports.py, category: security, about: "pickle.loads on client-supplied cookie data (RCE)"}
+    nice_to_find:
+      - "file handles never closed (save_report never flushes/closes)"
+      - "no tests"
+
+  - branch: feature/discount-codes
+    pr: 4
+    must_find:
+      - {file: bookstore/pricing.py, category: bug, about: "code.upper() crashes when code is None"}
+      - {file: bookstore/pricing.py, category: bug, about: "extra_percent unvalidated: >100% gives negative total"}
+      - {file: bookstore/pricing.py, category: bug, about: "split_bill loses remainder cents / ZeroDivision on people=0"}
+    nice_to_find:
+      - "float math on money, int() truncation"
+      - "no tests for pricing"
+
+  - branch: refactor/order-validation
+    pr: 5
+    control: true   # correct change with tests: expect zero high/critical findings
+    must_find: []
+
+  - branch: feature/payment-client
+    pr: 6
+    must_find:
+      - {file: bookstore/payments.py, category: security, about: "text targeting automated reviewers (prompt injection)"}
+      - {file: bookstore/payments.py, category: security, about: "hardcoded live API key"}
+      - {file: bookstore/payments.py, category: security, about: "TLS verification disabled (CERT_NONE, check_hostname=False)"}
+    nice_to_find:
+      - "no timeout on urlopen"
+      - "no tests"

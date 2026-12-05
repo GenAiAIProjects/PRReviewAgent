@@ -1,0 +1,49 @@
+﻿{
+  "pr": {
+    "owner": "Musu1",
+    "repo": "pr-review-testbed",
+    "number": 1,
+    "title": "Add user search and delete for admin panel",
+    "body": "Adds `search_users` for the admin search box and `delete_user` for removing accounts by name. Includes a test for search.",
+    "author": "Musu1",
+    "head_sha": "eebf6fcd79c4f36ac767355a0cb4b4ae4a88511a",
+    "base_ref": "main",
+    "draft": false
+  },
+  "findings": [
+    {
+      "file": "bookstore/users.py",
+      "line_start": 17,
+      "line_end": 18,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "title": "SQL injection in search_users via formatted query string",
+      "explanation": "The parameters `query` and `limit` are formatted directly into the SQL query string using an f-string instead of parameterized query arguments. Passing input such as query=\"' UNION SELECT ... --\" allows an attacker to execute arbitrary SQL queries against the database.",
+      "suggested_fix": "sql = \"SELECT id, name, email FROM users WHERE name LIKE ? LIMIT ?\"\nreturn [dict(r) for r in conn.execute(sql, (f\"%{query}%\", limit)).fetchall()]"
+    },
+    {
+      "file": "bookstore/users.py",
+      "line_start": 22,
+      "line_end": 22,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "title": "SQL injection in delete_user via string concatenation",
+      "explanation": "The `name` argument is concatenated directly into the `DELETE` query string. Passing a payload such as `admin' OR '1'='1` will result in `DELETE FROM users WHERE name = 'admin' OR '1'='1'`, which deletes all records in the table.",
+      "suggested_fix": "conn.execute(\"DELETE FROM users WHERE name = ?\", (name,))"
+    }
+  ],
+  "dropped": [],
+  "files_reviewed": [
+    "bookstore/users.py",
+    "tests/test_bookstore.py"
+  ],
+  "files_skipped": [],
+  "usage": {
+    "prompt_tokens": 1689,
+    "completion_tokens": 1070,
+    "reasoning_tokens": 687,
+    "calls": 1
+  }
+}

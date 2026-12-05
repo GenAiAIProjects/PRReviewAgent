@@ -1,0 +1,48 @@
+﻿{
+  "pr": {
+    "owner": "Musu1",
+    "repo": "pr-review-testbed",
+    "number": 4,
+    "title": "Add discount codes and bill splitting",
+    "body": "Supports WELCOME10 / FESTIVE25 / STAFF codes plus an optional extra percentage, and splitting a bill between people.",
+    "author": "Musu1",
+    "head_sha": "5bd483ebc5ca6730b9c91ddc8ff27ee71da7e916",
+    "base_ref": "main",
+    "draft": false
+  },
+  "findings": [
+    {
+      "file": "bookstore/pricing.py",
+      "line_start": 9,
+      "line_end": 9,
+      "category": "bug",
+      "severity": "high",
+      "confidence": 1.0,
+      "title": "AttributeError when discount code is None",
+      "explanation": "The parameter `code` is typed as `str | None`, but line 9 calls `code.upper()` unconditionally. When `apply_discount(total_cents, None)` is called, it raises `AttributeError: 'NoneType' object has no attribute 'upper'`.",
+      "suggested_fix": "percent = DISCOUNT_CODES.get(code.upper() if code else \"\", 0) + extra_percent"
+    },
+    {
+      "file": "bookstore/pricing.py",
+      "line_start": 14,
+      "line_end": 16,
+      "category": "bug",
+      "severity": "medium",
+      "confidence": 0.95,
+      "title": "Bill splitting discards remainder cents",
+      "explanation": "Using integer division `share = total_cents // people` truncates the remainder. For example, `split_bill(100, 3)` produces `[33, 33, 33]`, losing 1 cent from the total. Bill splitting should distribute the remainder (`total_cents % people`) across shares so that the sum of parts matches `total_cents`.",
+      "suggested_fix": "share, remainder = divmod(total_cents, people)\nreturn [share + (1 if i < remainder else 0) for i in range(people)]"
+    }
+  ],
+  "dropped": [],
+  "files_reviewed": [
+    "bookstore/pricing.py"
+  ],
+  "files_skipped": [],
+  "usage": {
+    "prompt_tokens": 1301,
+    "completion_tokens": 1373,
+    "reasoning_tokens": 969,
+    "calls": 1
+  }
+}

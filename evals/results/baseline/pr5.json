@@ -1,0 +1,26 @@
+﻿{
+  "pr": {
+    "owner": "Musu1",
+    "repo": "pr-review-testbed",
+    "number": 5,
+    "title": "Extract quantity validation with upper bound and tests",
+    "body": "Moves quantity checks into `validate_quantity`, adds a max of 100 per order, rejects non-integers, and adds parametrized tests.",
+    "author": "Musu1",
+    "head_sha": "3eddce1f1411bed6263f3788b742cef6f79a327e",
+    "base_ref": "main",
+    "draft": false
+  },
+  "findings": [],
+  "dropped": [],
+  "files_reviewed": [
+    "bookstore/orders.py",
+    "tests/test_bookstore.py"
+  ],
+  "files_skipped": [],
+  "usage": {
+    "prompt_tokens": 1855,
+    "completion_tokens": 1400,
+    "reasoning_tokens": 1395,
+    "calls": 1
+  }
+}

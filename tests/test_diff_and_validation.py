@@ -70,3 +70,10 @@ def test_validate_findings_drops_bad_lines_files_and_dupes():
     kept, dropped = validate_findings(findings, ctx)
     assert [(f.title, f.line_start, f.line_end) for f in kept] == [("t", 2, 2), ("low", 3, 3)]
     assert len(dropped) == 3
+
+
+def test_multiline_range_collapses_when_it_leaves_the_diff():
+    patch = "@@ -1,2 +1,2 @@\n a\n+b\n@@ -10,2 +10,2 @@\n x\n+y"
+    ctx = build_context(_pr(), [ChangedFile("src/x.py", "modified", 2, 0, patch)], 10_000)
+    kept, _ = validate_findings([_finding(line_start=2, line_end=11)], ctx)  # spans two hunks
+    assert (kept[0].line_start, kept[0].line_end) == (2, 2)

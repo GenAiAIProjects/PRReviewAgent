@@ -82,6 +82,13 @@ class Usage:
 
 
 @dataclass
+class PublishOutcome:
+    status: str  # posted | posted_without_inline | already_posted | stale
+    url: str | None = None
+    detail: str = ""
+
+
+@dataclass
 class ReviewResult:
     pr: PullRequest
     findings: list[Finding]
@@ -89,3 +96,4 @@ class ReviewResult:
     files_reviewed: list[str] = field(default_factory=list)
     files_skipped: list[tuple[str, str]] = field(default_factory=list)  # (path, reason)
     usage: Usage = field(default_factory=Usage)
+    publish: PublishOutcome | None = None  # set only when posting to GitHub

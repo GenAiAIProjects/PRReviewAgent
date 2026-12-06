@@ -2,6 +2,7 @@
 
     python -m reviewer review https://github.com/<owner>/<repo>/pull/<n>
     python -m reviewer review <url> --json
+    python -m reviewer review <url> --post     # also post it as a GitHub review (once per commit)
 """
 
 from __future__ import annotations
@@ -18,9 +19,28 @@ from reviewer.models import ReviewResult
 from reviewer.pipeline import review_pr
 
 
+def _print_publish(result: ReviewResult) -> None:
+    p = result.publish
+    if p is None:
+        return
+    messages = {
+        "posted": "Posted review",
+        "posted_without_inline": "Posted review (findings in summary; inline comments were rejected)",
+        "already_posted": "Already reviewed this commit; nothing posted",
+        "stale": "Not posted",
+    }
+    print(f"GitHub: {messages.get(p.status, p.status)}" + (f": {p.url}" if p.url else ""))
+    if p.detail:
+        print(f"  {p.detail}")
+    print()
+
+
 def _print_text(result: ReviewResult) -> None:
     pr = result.pr
     print(f'PR {pr.ref} "{pr.title}" @ {pr.head_sha[:7]}')
+    if result.publish and result.publish.status == "already_posted":
+        _print_publish(result)
+        return
     print(f"Reviewed {len(result.files_reviewed)} file(s)")
     for path, reason in result.files_skipped:
         print(f"  skipped {path}: {reason}")
@@ -46,6 +66,9 @@ def _print_text(result: ReviewResult) -> None:
         print(f"Dropped {len(result.dropped)} finding(s) during validation:")
         for f, reason in result.dropped:
             print(f"  - {f.file}:{f.line_start} {f.title!r}: {reason}")
+        print()
+
+    _print_publish(result)
 
 
 def _to_json(result: ReviewResult) -> str:
@@ -57,6 +80,7 @@ def _to_json(result: ReviewResult) -> str:
             "files_reviewed": result.files_reviewed,
             "files_skipped": [{"path": p, "reason": r} for p, r in result.files_skipped],
             "usage": asdict(result.usage),
+            "publish": asdict(result.publish) if result.publish else None,
         },
         indent=2,
     )
@@ -71,11 +95,15 @@ def main() -> None:
     review = sub.add_parser("review", help="Review a GitHub pull request and print findings")
     review.add_argument("pr_url", help="https://github.com/<owner>/<repo>/pull/<n>")
     review.add_argument("--json", action="store_true", help="Print machine-readable JSON")
+    review.add_argument(
+        "--post", action="store_true",
+        help="Post the review on the PR (one review per commit; needs 'Pull requests: write')",
+    )
     args = parser.parse_args()
 
     try:
         settings = load_settings()
-        result = review_pr(args.pr_url, settings)
+        result = review_pr(args.pr_url, settings, post=args.post)
     except (ConfigError, GitHubError, LLMError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         sys.exit(1)
